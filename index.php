@@ -51,6 +51,22 @@ $hotels = [
 </head>
 <body>
     
+<form action="./index.php">
+  <div class="mb-3">
+    <label for="parkFilter" class="form-label">Do you need a park?</label>
+    <select class="form-select" id="parkFilter" name="parkFilter">
+        <option select></option>
+        <option value="0">No</option>
+        <option value="1">Yes</option>
+    </select>
+  </div>
+  <div class="mb-3">
+    <label for="voteFilter" class="form-label">Vote</label>
+    <input type="number" class="form-control" id="voteFilter" min="1" max="5" name="voteFilter">
+  </div>
+  <button type="submit" class="btn btn-primary">Filter</button>
+</form>
+
 <table class="table">
   <thead>
     <tr>
@@ -67,7 +83,7 @@ $hotels = [
         foreach ($hotels as $hotel) {
             echo "<tr><td>" . $hotel['name'] . "</td><td>" . $hotel['description'] .  "</td><td>" . $hotel['parking'] . "</td><td>" . $hotel['vote'] . "</td><td>" . $hotel['distance_to_center'] . "</td></tr>";
         };
-?>  
+?> 
   
   </tbody>
 </table>
