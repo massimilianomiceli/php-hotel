@@ -39,6 +39,9 @@ $hotels = [
     ],
 
 ];
+
+$parkFilter = $_GET['parkFilter'] ?? '';
+$voteFilter = $_GET['voteFilter'] ?? '';
 ?>
 
 <!DOCTYPE html>
@@ -55,7 +58,7 @@ $hotels = [
   <div class="mb-3">
     <label for="parkFilter" class="form-label">Do you need a park?</label>
     <select class="form-select" id="parkFilter" name="parkFilter">
-        <option select></option>
+        <option value="" default>All</option>
         <option value="0">No</option>
         <option value="1">Yes</option>
     </select>
@@ -80,9 +83,35 @@ $hotels = [
   <tbody>
     
     <?php
-        foreach ($hotels as $hotel) {
-            echo "<tr><td>" . $hotel['name'] . "</td><td>" . $hotel['description'] .  "</td><td>" . $hotel['parking'] . "</td><td>" . $hotel['vote'] . "</td><td>" . $hotel['distance_to_center'] . "</td></tr>";
-        };
+
+foreach ($hotels as $hotel) {
+    $showHotel = true;
+
+    if ($parkFilter !== '') {
+        $parkingValue = $hotel['parking'] ? '1' : '0';
+
+        if ($parkingValue !== $parkFilter) {
+            $showHotel = false;
+        }
+    }
+
+    if ($voteFilter !== '') {
+        if ($hotel['vote'] < $voteFilter) {
+            $showHotel = false;
+        }
+    }
+
+    if ($showHotel) {
+        echo "<tr>";
+        echo "<td>" . $hotel['name'] . "</td>";
+        echo "<td>" . $hotel['description'] . "</td>";
+        echo "<td>" . ($hotel['parking'] ? 'Yes' : 'No') . "</td>";
+        echo "<td>" . $hotel['vote'] . "</td>";
+        echo "<td>" . $hotel['distance_to_center'] . "</td>";
+        echo "</tr>";
+    }
+}
+
 ?> 
   
   </tbody>
